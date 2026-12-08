@@ -69,6 +69,40 @@ impl Document {
         line_start + char_offset
     }
 
+    /// Byte offset of an LSP position (UTF-16 columns).
+    pub fn position_to_byte(&self, position: Position) -> usize {
+        let len_lines = self.rope.len_lines();
+        let line = position.line as usize;
+        if line >= len_lines {
+            return self.rope.len_bytes();
+        }
+        let line_start = self.rope.line_to_byte(line);
+        let mut utf16 = 0usize;
+        let mut bytes = 0usize;
+        for ch in self.rope.line(line).chars() {
+            if utf16 >= position.character as usize || ch == '\n' || ch == '\r' {
+                break;
+            }
+            utf16 += ch.len_utf16();
+            bytes += ch.len_utf8();
+        }
+        line_start + bytes
+    }
+
+    /// LSP position (UTF-16 columns) of a byte offset.
+    pub fn byte_to_position(&self, byte: usize) -> Position {
+        let byte = byte.min(self.rope.len_bytes());
+        let line = self.rope.byte_to_line(byte);
+        let line_start = self.rope.line_to_byte(line);
+        let col: usize = self
+            .rope
+            .byte_slice(line_start..byte)
+            .chars()
+            .map(|c| c.len_utf16())
+            .sum();
+        Position::new(line as u32, col as u32)
+    }
+
     pub fn offset_to_position(&self, offset: usize) -> Position {
         let line = self.rope.char_to_line(offset);
         let line_start = self.rope.line_to_char(line);
