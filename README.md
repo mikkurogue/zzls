@@ -28,7 +28,7 @@ This is AI slop. Do not be fooled by the readme that this is actually functionin
   - `source.organizeImports`: sorts blocks of top-level `@import`s (`std`, `builtin`, `root`, packages, files)
   - `source.fixAll` (`source.fixAll.zzls`): applies every preferred fix at once
 - Not implemented yet: find references, rename
-- **Pretty terminal diagnostics** via [ariadne]([https://github.com/ariadne-lang/ariadne](https://codeberg.org/zesterer/ariadne)) (CLI mode)
+- **Pretty terminal diagnostics** via [ariadne](https://codeberg.org/zesterer/ariadne) (CLI mode)
 
 ## Installation
 
@@ -152,7 +152,7 @@ src/
 - [ls-types](https://github.com/nicorusti/ls-types) - LSP type definitions
 - [ropey](https://github.com/cessen/ropey) - Rope data structure for text editing
 - [tokio](https://tokio.rs/) - Async runtime
-- [ariadne](h[ttps://github.com/ariadne-lang/ariadne](https://codeberg.org/zesterer/ariadne)) - Pretty error reporting
+- [ariadne](https://codeberg.org/zesterer/ariadne) - Pretty error reporting
 - [clap](https://docs.rs/clap) - CLI argument parsing
 
 ## License
